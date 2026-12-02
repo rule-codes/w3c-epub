@@ -13,7 +13,7 @@ let package = Package(
     ],
     products: [
 
-        .library(name: "W3C EPUB Shared", targets: ["W3C EPUB Shared"]),
+        .library(name: "W3C EPUB", targets: ["W3C EPUB"]),
         .library(name: "W3C EPUB Publications", targets: ["W3C EPUB Publications"]),
         .library(name: "W3C EPUB Content Documents", targets: ["W3C EPUB Content Documents"]),
         .library(name: "W3C EPUB Package Document", targets: ["W3C EPUB Package Document"]),
@@ -24,7 +24,6 @@ let package = Package(
             targets: ["W3C EPUB Open Container Format"]
         ),
 
-        .library(name: "W3C EPUB", targets: ["W3C EPUB"]),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
@@ -43,7 +42,7 @@ let package = Package(
     targets: [
 
         .target(
-            name: "W3C EPUB Shared",
+            name: "W3C EPUB",
             dependencies: [
                 .product(name: "W3C", package: "w3c"),
                 .product(
@@ -57,14 +56,14 @@ let package = Package(
         .target(
             name: "W3C EPUB Publications",
             dependencies: [
-                .target(name: "W3C EPUB Shared")
+                .target(name: "W3C EPUB")
             ]
         ),
 
         .target(
             name: "W3C EPUB Content Documents",
             dependencies: [
-                .target(name: "W3C EPUB Shared"),
+                .target(name: "W3C EPUB"),
                 .target(name: "W3C EPUB Publications"),
                 .product(name: "HTML Standard", package: "html-standard"),
                 .product(name: "BCP 47", package: "ietf-bcp-47"),
@@ -74,7 +73,7 @@ let package = Package(
         .target(
             name: "W3C EPUB Package Document",
             dependencies: [
-                .target(name: "W3C EPUB Shared"),
+                .target(name: "W3C EPUB"),
                 .target(name: "W3C EPUB Publications"),
                 .product(name: "BCP 47", package: "ietf-bcp-47"),
                 .product(name: "RFC 3987", package: "ietf-rfc-3987"),
@@ -86,7 +85,7 @@ let package = Package(
         .target(
             name: "W3C EPUB Navigation Document",
             dependencies: [
-                .target(name: "W3C EPUB Shared"),
+                .target(name: "W3C EPUB"),
                 .target(name: "W3C EPUB Content Documents"),
                 .product(name: "RFC 3987", package: "ietf-rfc-3987"),
             ]
@@ -95,7 +94,7 @@ let package = Package(
         .target(
             name: "W3C EPUB Fixed Layouts",
             dependencies: [
-                .target(name: "W3C EPUB Shared"),
+                .target(name: "W3C EPUB"),
                 .target(name: "W3C EPUB Package Document"),
                 .product(name: "CSS Standard", package: "css-standard"),
             ]
@@ -104,29 +103,16 @@ let package = Package(
         .target(
             name: "W3C EPUB Open Container Format",
             dependencies: [
-                .target(name: "W3C EPUB Shared"),
+                .target(name: "W3C EPUB"),
                 .target(name: "W3C EPUB Package Document"),
                 .product(name: "RFC 9110", package: "ietf-rfc-9110"),
-            ]
-        ),
-
-        .target(
-            name: "W3C EPUB",
-            dependencies: [
-                .target(name: "W3C EPUB Shared"),
-                .target(name: "W3C EPUB Publications"),
-                .target(name: "W3C EPUB Content Documents"),
-                .target(name: "W3C EPUB Package Document"),
-                .target(name: "W3C EPUB Navigation Document"),
-                .target(name: "W3C EPUB Fixed Layouts"),
-                .target(name: "W3C EPUB Open Container Format"),
             ]
         ),
 
         .testTarget(
             name: "W3C EPUB Tests",
             dependencies: [
-                .target(name: "W3C EPUB Shared"),
+                .target(name: "W3C EPUB"),
                 .target(name: "W3C EPUB Package Document"),
                 .target(name: "W3C EPUB Navigation Document"),
                 .target(name: "W3C EPUB Fixed Layouts"),

@@ -2,11 +2,11 @@ import BCP_47
 import RFC_3987
 import RFC_9110
 import Testing
+import W3C_EPUB
 import W3C_EPUB_Fixed_Layouts
 import W3C_EPUB_Navigation_Document
 import W3C_EPUB_Open_Container_Format
 import W3C_EPUB_Package_Document
-import W3C_EPUB_Shared
 
 enum `W3C_EPUB_ Tests` {}
 

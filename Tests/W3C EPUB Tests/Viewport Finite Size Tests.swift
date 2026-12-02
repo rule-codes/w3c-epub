@@ -1,5 +1,5 @@
 import Testing
-import W3C_EPUB_Shared
+import W3C_EPUB
 
 @testable import W3C_EPUB_Fixed_Layouts
 

@@ -1,5 +1,5 @@
 public import BCP_47
-public import W3C_EPUB_Shared
+public import W3C_EPUB
 
 extension W3C.EPUB.ContentDocuments {
 
