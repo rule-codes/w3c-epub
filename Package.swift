@@ -35,8 +35,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8601", branch: "main"),
-        .package(url: "https://github.com/rule-codes/html-standard", branch: "main"),
-        .package(url: "https://github.com/rule-codes/css-standard", branch: "main"),
 
     ],
     targets: [
@@ -65,7 +63,6 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C EPUB"),
                 .target(name: "W3C EPUB Publications"),
-                .product(name: "HTML Standard", package: "html-standard"),
                 .product(name: "BCP 47", package: "ietf-bcp-47"),
             ]
         ),
@@ -96,7 +93,6 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C EPUB"),
                 .target(name: "W3C EPUB Package Document"),
-                .product(name: "CSS Standard", package: "css-standard"),
             ]
         ),
 
