@@ -1,13 +1,15 @@
-public import W3C_EPUB
+#if RFC3987
+    public import W3C_EPUB
 
-extension W3C.EPUB.NavigationDocument {
+    extension W3C.EPUB.NavigationDocument {
 
-    public enum NavigationType: String, Sendable, Hashable, CaseIterable {
+        public enum NavigationType: String, Sendable, Hashable, CaseIterable {
 
-        case toc
+            case toc
 
-        case pageList = "page-list"
+            case pageList = "page-list"
 
-        case landmarks
+            case landmarks
+        }
     }
-}
+#endif

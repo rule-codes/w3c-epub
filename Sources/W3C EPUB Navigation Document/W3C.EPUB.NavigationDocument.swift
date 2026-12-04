@@ -1,7 +1,8 @@
-public import W3C_EPUB
-import W3C_EPUB_Content_Documents
+#if RFC3987
+    public import W3C_EPUB
 
-extension W3C.EPUB {
+    extension W3C.EPUB {
 
-    public enum NavigationDocument {}
-}
+        public enum NavigationDocument {}
+    }
+#endif

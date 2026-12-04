@@ -7,8 +7,8 @@ extension W3C.EPUB {
         public let minor: Int
         public let patch: Int
 
-        public init(major: Int, minor: Int) {
-            self.init(major: major, minor: minor, patch: 0)
+        public init(major: some BinaryInteger, minor: some BinaryInteger) {
+            self.init(major: Int(major), minor: Int(minor), patch: 0)
         }
 
         init(major: Int, minor: Int, patch: Int) {

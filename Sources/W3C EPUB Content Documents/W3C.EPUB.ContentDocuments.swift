@@ -1,7 +1,9 @@
-public import W3C_EPUB
-import W3C_EPUB_Publications
+#if BCP47
+    public import W3C_EPUB
+    import W3C_EPUB_Publications
 
-extension W3C.EPUB {
+    extension W3C.EPUB {
 
-    public enum ContentDocuments {}
-}
+        public enum ContentDocuments {}
+    }
+#endif

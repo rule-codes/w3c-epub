@@ -1,16 +1,18 @@
-public import W3C_EPUB
+#if PackageDocument
+    public import W3C_EPUB
 
-extension W3C.EPUB.PackageDocument {
+    extension W3C.EPUB.PackageDocument {
 
-    public struct Spine: Sendable, Hashable {
+        public struct Spine: Sendable, Hashable {
 
-        public var toc: String?
+            public var toc: String?
 
-        public var itemrefs: [ItemRef]
+            public var itemrefs: [ItemRef]
 
-        public init(toc: String? = nil, itemrefs: [ItemRef] = []) {
-            self.toc = toc
-            self.itemrefs = itemrefs
+            public init(toc: String? = nil, itemrefs: [ItemRef] = []) {
+                self.toc = toc
+                self.itemrefs = itemrefs
+            }
         }
     }
-}
+#endif

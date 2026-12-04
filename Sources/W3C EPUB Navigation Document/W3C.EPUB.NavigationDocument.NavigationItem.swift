@@ -1,24 +1,26 @@
-public import RFC_3987
-public import W3C_EPUB
+#if RFC3987
+    public import RFC_3987
+    public import W3C_EPUB
 
-extension W3C.EPUB.NavigationDocument {
+    extension W3C.EPUB.NavigationDocument {
 
-    public struct NavigationItem: Sendable, Hashable {
+        public struct NavigationItem: Sendable, Hashable {
 
-        public var text: String
+            public var text: String
 
-        public var href: IETF.RFC.`3987`.IRI.Reference?
+            public var href: IETF.RFC.`3987`.IRI.Reference?
 
-        public var children: [NavigationItem]
+            public var children: [NavigationItem]
 
-        public init(
-            text: String,
-            href: IETF.RFC.`3987`.IRI.Reference? = nil,
-            children: [NavigationItem] = []
-        ) {
-            self.text = text
-            self.href = href
-            self.children = children
+            public init(
+                text: String,
+                href: IETF.RFC.`3987`.IRI.Reference? = nil,
+                children: [NavigationItem] = []
+            ) {
+                self.text = text
+                self.href = href
+                self.children = children
+            }
         }
     }
-}
+#endif

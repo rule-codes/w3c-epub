@@ -1,13 +1,15 @@
-public import W3C_EPUB
+#if PackageDocument
+    public import W3C_EPUB
 
-extension W3C.EPUB.PackageDocument {
+    extension W3C.EPUB.PackageDocument {
 
-    public struct Manifest: Sendable, Hashable {
+        public struct Manifest: Sendable, Hashable {
 
-        public var items: [Item]
+            public var items: [Item]
 
-        public init(items: [Item] = []) {
-            self.items = items
+            public init(items: [Item] = []) {
+                self.items = items
+            }
         }
     }
-}
+#endif

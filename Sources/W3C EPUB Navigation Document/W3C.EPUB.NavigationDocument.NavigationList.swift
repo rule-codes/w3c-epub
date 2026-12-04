@@ -1,23 +1,25 @@
-public import W3C_EPUB
+#if RFC3987
+    public import W3C_EPUB
 
-extension W3C.EPUB.NavigationDocument {
+    extension W3C.EPUB.NavigationDocument {
 
-    public struct NavigationList: Sendable, Hashable {
+        public struct NavigationList: Sendable, Hashable {
 
-        public var type: NavigationType
+            public var type: NavigationType
 
-        public var heading: String?
+            public var heading: String?
 
-        public var items: [NavigationItem]
+            public var items: [NavigationItem]
 
-        public init(
-            type: NavigationType,
-            heading: String? = nil,
-            items: [NavigationItem] = []
-        ) {
-            self.type = type
-            self.heading = heading
-            self.items = items
+            public init(
+                type: NavigationType,
+                heading: String? = nil,
+                items: [NavigationItem] = []
+            ) {
+                self.type = type
+                self.heading = heading
+                self.items = items
+            }
         }
     }
-}
+#endif

@@ -1,12 +1,21 @@
-import BCP_47
-import RFC_3987
 import RFC_9110
 import Testing
 import W3C_EPUB
 import W3C_EPUB_Fixed_Layouts
-import W3C_EPUB_Navigation_Document
 import W3C_EPUB_Open_Container_Format
-import W3C_EPUB_Package_Document
+
+#if PackageDocument || RFC3987
+    import RFC_3987
+#endif
+
+#if PackageDocument
+    import BCP_47
+    import W3C_EPUB_Package_Document
+#endif
+
+#if RFC3987
+    import W3C_EPUB_Navigation_Document
+#endif
 
 enum `W3C_EPUB_ Tests` {}
 
@@ -40,54 +49,58 @@ extension `W3C_EPUB_ Tests` {
             #expect(W3C.EPUB.Media.Kind.xhtml.rawValue == "application/xhtml+xml")
         }
 
-        @Test
-        func `Package metadata`() throws {
-            let metadata = W3C.EPUB.PackageDocument.Metadata(
-                identifier: "urn:uuid:12345",
-                title: "Test Book",
-                language: try BCP47.Tag("en"),
-                creators: ["Author One", "Author Two"]
-            )
+        #if PackageDocument
+            @Test
+            func `Package metadata`() throws {
+                let metadata = W3C.EPUB.PackageDocument.Metadata(
+                    identifier: "urn:uuid:12345",
+                    title: "Test Book",
+                    language: try BCP47.Tag("en"),
+                    creators: ["Author One", "Author Two"]
+                )
 
-            #expect(metadata.identifier == "urn:uuid:12345")
-            #expect(metadata.title == "Test Book")
-            #expect(metadata.language.value == "en")
-            #expect(metadata.creators.count == 2)
-        }
+                #expect(metadata.identifier == "urn:uuid:12345")
+                #expect(metadata.title == "Test Book")
+                #expect(metadata.language.value == "en")
+                #expect(metadata.creators.count == 2)
+            }
 
-        @Test
-        func `Manifest item`() throws {
-            let item = W3C.EPUB.PackageDocument.Manifest.Item(
-                id: "chapter1",
-                href: try IETF.RFC.`3987`.IRI.Reference("text/chapter1.xhtml"),
-                mediaType: W3C.EPUB.Media.Kind.xhtml.mediaType,
-                properties: ["scripted"]
-            )
+            @Test
+            func `Manifest item`() throws {
+                let item = W3C.EPUB.PackageDocument.Manifest.Item(
+                    id: "chapter1",
+                    href: try IETF.RFC.`3987`.IRI.Reference("text/chapter1.xhtml"),
+                    mediaType: W3C.EPUB.Media.Kind.xhtml.mediaType,
+                    properties: ["scripted"]
+                )
 
-            #expect(item.id == "chapter1")
-            #expect(item.properties.contains("scripted"))
-        }
+                #expect(item.id == "chapter1")
+                #expect(item.properties.contains("scripted"))
+            }
+        #endif
 
-        @Test
-        func `Navigation item hierarchy`() throws {
-            let nav = W3C.EPUB.NavigationDocument.NavigationItem(
-                text: "Part 1",
-                children: [
-                    W3C.EPUB.NavigationDocument.NavigationItem(
-                        text: "Chapter 1",
-                        href: try IETF.RFC.`3987`.IRI.Reference("text/ch1.xhtml")
-                    ),
-                    W3C.EPUB.NavigationDocument.NavigationItem(
-                        text: "Chapter 2",
-                        href: try IETF.RFC.`3987`.IRI.Reference("text/ch2.xhtml")
-                    ),
-                ]
-            )
+        #if RFC3987
+            @Test
+            func `Navigation item hierarchy`() throws {
+                let nav = W3C.EPUB.NavigationDocument.NavigationItem(
+                    text: "Part 1",
+                    children: [
+                        W3C.EPUB.NavigationDocument.NavigationItem(
+                            text: "Chapter 1",
+                            href: try IETF.RFC.`3987`.IRI.Reference("text/ch1.xhtml")
+                        ),
+                        W3C.EPUB.NavigationDocument.NavigationItem(
+                            text: "Chapter 2",
+                            href: try IETF.RFC.`3987`.IRI.Reference("text/ch2.xhtml")
+                        ),
+                    ]
+                )
 
-            #expect(nav.children.count == 2)
-            #expect(nav.href == nil)
-            #expect(nav.children[0].href?.value == "text/ch1.xhtml")
-        }
+                #expect(nav.children.count == 2)
+                #expect(nav.href == nil)
+                #expect(nav.children[0].href?.value == "text/ch1.xhtml")
+            }
+        #endif
 
         @Test
         func `Fixed layout viewport`() {

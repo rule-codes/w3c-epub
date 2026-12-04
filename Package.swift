@@ -25,6 +25,20 @@ let package = Package(
         ),
 
     ],
+    traits: [
+        .trait(
+            name: "BCP47",
+            description: "W3C EPUB Content Documents, which takes the language tags of ietf-bcp-47."
+        ),
+        .trait(
+            name: "PackageDocument",
+            description: "W3C EPUB Package Document, which takes ietf-bcp-47, ietf-rfc-3987 and iso-8601."
+        ),
+        .trait(
+            name: "RFC3987",
+            description: "W3C EPUB Navigation Document, which takes the IRI references of ietf-rfc-3987."
+        ),
+    ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
         .package(
@@ -83,7 +97,6 @@ let package = Package(
             name: "W3C EPUB Navigation Document",
             dependencies: [
                 .target(name: "W3C EPUB"),
-                .target(name: "W3C EPUB Content Documents"),
                 .product(name: "RFC 3987", package: "ietf-rfc-3987"),
             ]
         ),
@@ -91,8 +104,7 @@ let package = Package(
         .target(
             name: "W3C EPUB Fixed Layouts",
             dependencies: [
-                .target(name: "W3C EPUB"),
-                .target(name: "W3C EPUB Package Document"),
+                .target(name: "W3C EPUB")
             ]
         ),
 
@@ -100,7 +112,6 @@ let package = Package(
             name: "W3C EPUB Open Container Format",
             dependencies: [
                 .target(name: "W3C EPUB"),
-                .target(name: "W3C EPUB Package Document"),
                 .product(name: "RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
