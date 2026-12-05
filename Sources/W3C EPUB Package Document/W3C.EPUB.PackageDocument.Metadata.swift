@@ -1,5 +1,5 @@
 #if PackageDocument
-    public import BCP_47
+    public import IETF_BCP_47
     public import ISO_8601
     public import W3C_EPUB
 
@@ -11,7 +11,7 @@
 
             public var title: String
 
-            public var language: BCP47.Tag
+            public var language: IETF.BCP.`47`.Tag
 
             public var creators: [String]
 
@@ -30,7 +30,7 @@
             public init(
                 identifier: String,
                 title: String,
-                language: BCP47.Tag,
+                language: IETF.BCP.`47`.Tag,
                 creators: [String] = [],
                 contributors: [String] = [],
                 publisher: String? = nil,

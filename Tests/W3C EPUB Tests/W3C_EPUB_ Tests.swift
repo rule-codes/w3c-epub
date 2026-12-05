@@ -1,15 +1,15 @@
-import RFC_9110
+import IETF_RFC_9110
 import Testing
 import W3C_EPUB
 import W3C_EPUB_Fixed_Layouts
 import W3C_EPUB_Open_Container_Format
 
 #if PackageDocument || RFC3987
-    import RFC_3987
+    import IETF_RFC_3987
 #endif
 
 #if PackageDocument
-    import BCP_47
+    import IETF_BCP_47
     import W3C_EPUB_Package_Document
 #endif
 
@@ -55,7 +55,7 @@ extension `W3C_EPUB_ Tests` {
                 let metadata = W3C.EPUB.PackageDocument.Metadata(
                     identifier: "urn:uuid:12345",
                     title: "Test Book",
-                    language: try BCP47.Tag("en"),
+                    language: try IETF.BCP.`47`.Tag("en"),
                     creators: ["Author One", "Author Two"]
                 )
 

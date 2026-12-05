@@ -1,4 +1,4 @@
-public import RFC_9110
+public import IETF_RFC_9110
 public import W3C
 
 extension W3C.EPUB.Media {

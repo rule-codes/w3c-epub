@@ -1,5 +1,5 @@
 #if BCP47
-    public import BCP_47
+    public import IETF_BCP_47
     public import W3C_EPUB
 
     extension W3C.EPUB.ContentDocuments {
@@ -12,7 +12,7 @@
 
             public var title: String?
 
-            public var language: BCP47.Tag?
+            public var language: IETF.BCP.`47`.Tag?
 
             public var isScripted: Bool
 
@@ -21,7 +21,7 @@
                 // REASON: A content document's name inside the EPUB container, text the OCF format defines and not a path on this file system, as a ZIP entry name is; looked at Path and Path.Component, which hold this platform's names.
                 filename: String,
                 title: String? = nil,
-                language: BCP47.Tag? = nil,
+                language: IETF.BCP.`47`.Tag? = nil,
                 isScripted: Bool = false
             ) {
                 self.filename = filename

@@ -61,7 +61,7 @@ let package = Package(
                     name: "Standard Library Extensions",
                     package: "standard-library-extensions"
                 ),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
 
@@ -77,7 +77,7 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C EPUB"),
                 .target(name: "W3C EPUB Publications"),
-                .product(name: "BCP 47", package: "ietf-bcp-47"),
+                .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
             ]
         ),
 
@@ -86,9 +86,9 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C EPUB"),
                 .target(name: "W3C EPUB Publications"),
-                .product(name: "BCP 47", package: "ietf-bcp-47"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "ISO 8601", package: "iso-8601"),
             ]
         ),
@@ -97,7 +97,7 @@ let package = Package(
             name: "W3C EPUB Navigation Document",
             dependencies: [
                 .target(name: "W3C EPUB"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
             ]
         ),
 
@@ -112,7 +112,7 @@ let package = Package(
             name: "W3C EPUB Open Container Format",
             dependencies: [
                 .target(name: "W3C EPUB"),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
 
@@ -124,9 +124,9 @@ let package = Package(
                 .target(name: "W3C EPUB Navigation Document"),
                 .target(name: "W3C EPUB Fixed Layouts"),
                 .target(name: "W3C EPUB Open Container Format"),
-                .product(name: "BCP 47", package: "ietf-bcp-47"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
     ],

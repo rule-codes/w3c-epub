@@ -1,6 +1,6 @@
 #if PackageDocument
-    public import RFC_3987
-    public import RFC_9110
+    public import IETF_RFC_3987
+    public import IETF_RFC_9110
     public import W3C_EPUB
 
     extension W3C.EPUB.PackageDocument.Manifest {
