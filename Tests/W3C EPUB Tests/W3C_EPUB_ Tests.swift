@@ -4,7 +4,7 @@ import W3C_EPUB
 import W3C_EPUB_Fixed_Layouts
 import W3C_EPUB_Open_Container_Format
 
-#if PackageDocument || RFC3987
+#if PackageDocument || IETFRFC3987
     import IETF_RFC_3987
 #endif
 
@@ -13,7 +13,7 @@ import W3C_EPUB_Open_Container_Format
     import W3C_EPUB_Package_Document
 #endif
 
-#if RFC3987
+#if IETFRFC3987
     import W3C_EPUB_Navigation_Document
 #endif
 
@@ -79,7 +79,7 @@ extension `W3C_EPUB_ Tests` {
             }
         #endif
 
-        #if RFC3987
+        #if IETFRFC3987
             @Test
             func `Navigation item hierarchy`() throws {
                 let nav = W3C.EPUB.NavigationDocument.NavigationItem(

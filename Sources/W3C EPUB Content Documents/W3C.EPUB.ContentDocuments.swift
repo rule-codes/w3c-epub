@@ -1,4 +1,4 @@
-#if BCP47
+#if IETFBCP47
     public import W3C_EPUB
     import W3C_EPUB_Publications
 

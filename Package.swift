@@ -27,7 +27,7 @@ let package = Package(
     ],
     traits: [
         .trait(
-            name: "BCP47",
+            name: "IETFBCP47",
             description: "W3C EPUB Content Documents, which takes the language tags of ietf-bcp-47."
         ),
         .trait(
@@ -35,7 +35,7 @@ let package = Package(
             description: "W3C EPUB Package Document, which takes ietf-bcp-47, ietf-rfc-3987 and iso-8601."
         ),
         .trait(
-            name: "RFC3987",
+            name: "IETFRFC3987",
             description: "W3C EPUB Navigation Document, which takes the IRI references of ietf-rfc-3987."
         ),
     ],
