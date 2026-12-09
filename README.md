@@ -1,6 +1,6 @@
 # w3c-epub
 
-Use this package when you need plain Swift values for the parts of an EPUB publication: the package document with its metadata, manifest and spine, the navigation document, fixed-layout properties and the OCF container. Start from `W3C.EPUB.PackageDocument.Package`. This package only holds values. To write the XML files of an EPUB from your own descriptions, use swift-epub-render.
+Use this package when you need plain Swift values for the parts of an EPUB publication: the package document with its metadata, manifest and spine, the navigation document, fixed-layout properties and the OCF container. Start from `W3C.EPUB.PackageDocument.Package`. This package only holds values. To write the XML files of an EPUB from your own descriptions, use epub-render.
 
 ## Laws
 
