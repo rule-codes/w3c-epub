@@ -2,7 +2,7 @@ public import W3C_EPUB
 
 extension W3C.EPUB.FixedLayouts {
 
-    public struct Viewport: Sendable, Hashable {
+    @frozen public struct Viewport: Sendable, Hashable {
 
         public var width: Double
 

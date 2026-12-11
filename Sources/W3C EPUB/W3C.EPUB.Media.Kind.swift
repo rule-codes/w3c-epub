@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.EPUB.Media {
 
-    public enum Kind: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Kind: String, Sendable, Hashable, CaseIterable {
 
         case epub = "application/epub+zip"
 

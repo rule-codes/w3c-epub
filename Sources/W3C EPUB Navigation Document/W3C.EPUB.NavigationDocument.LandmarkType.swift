@@ -3,7 +3,7 @@
 
     extension W3C.EPUB.NavigationDocument {
 
-        public enum LandmarkType: String, Sendable, Hashable, CaseIterable {
+        @frozen public enum LandmarkType: String, Sendable, Hashable, CaseIterable {
             case cover
             case titlePage = "title-page"
             case toc

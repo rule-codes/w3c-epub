@@ -4,7 +4,7 @@
 
     extension W3C.EPUB.NavigationDocument {
 
-        public struct NavigationItem: Sendable, Hashable {
+        @frozen public struct NavigationItem: Sendable, Hashable {
 
             public var text: String
 

@@ -4,6 +4,6 @@
 
     extension W3C.EPUB {
 
-        public enum ContentDocuments {}
+        @frozen public enum ContentDocuments {}
     }
 #endif

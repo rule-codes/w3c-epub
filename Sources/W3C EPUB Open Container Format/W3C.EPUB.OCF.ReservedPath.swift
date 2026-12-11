@@ -2,7 +2,7 @@ public import W3C_EPUB
 
 extension W3C.EPUB.OCF {
 
-    public enum ReservedPath: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum ReservedPath: String, Sendable, Hashable, CaseIterable {
 
         case mimetype
 

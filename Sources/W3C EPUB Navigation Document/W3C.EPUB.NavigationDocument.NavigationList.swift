@@ -3,7 +3,7 @@
 
     extension W3C.EPUB.NavigationDocument {
 
-        public struct NavigationList: Sendable, Hashable {
+        @frozen public struct NavigationList: Sendable, Hashable {
 
             public var type: NavigationType
 

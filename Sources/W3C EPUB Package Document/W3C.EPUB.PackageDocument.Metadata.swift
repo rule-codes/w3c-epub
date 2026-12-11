@@ -5,7 +5,7 @@
 
     extension W3C.EPUB.PackageDocument {
 
-        public struct Metadata: Sendable, Hashable {
+        @frozen public struct Metadata: Sendable, Hashable {
 
             public var identifier: String
 

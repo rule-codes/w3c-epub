@@ -3,7 +3,7 @@
 
     extension W3C.EPUB.PackageDocument {
 
-        public struct Spine: Sendable, Hashable {
+        @frozen public struct Spine: Sendable, Hashable {
 
             public var toc: String?
 
