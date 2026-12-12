@@ -25,6 +25,11 @@ extension W3C.EPUB.FixedLayouts.Viewport {
 
     public var metaContent: String {
         precondition(width.isFinite && height.isFinite, "EPUB viewport size must be finite: \(width) × \(height)")
-        return "width=\(Int(width)), height=\(Int(height))"
+        var content = "width="
+        content.reserveCapacity(48)
+        content += Int(width).description
+        content += ", height="
+        content += Int(height).description
+        return content
     }
 }
