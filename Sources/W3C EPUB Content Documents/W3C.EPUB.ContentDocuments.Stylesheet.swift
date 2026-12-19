@@ -1,17 +1,14 @@
 #if IETFBCP47
+    public import ISO_21320
     public import W3C_EPUB
 
     extension W3C.EPUB.ContentDocuments {
 
         @frozen public struct Stylesheet: Sendable, Hashable {
 
-            // swift-linter:disable:next raw concept
-            // REASON: A content document's name inside the EPUB container, text the OCF format defines and not a path on this file system, as a ZIP entry name is; looked at Path and Path.Component, which hold this platform's names.
-            public var filename: String
+            public var filename: ISO.`21320`.Name
 
-            // swift-linter:disable:next raw concept
-            // REASON: A content document's name inside the EPUB container, text the OCF format defines and not a path on this file system, as a ZIP entry name is; looked at Path and Path.Component, which hold this platform's names.
-            public init(filename: String) {
+            public init(filename: ISO.`21320`.Name) {
                 self.filename = filename
             }
         }
