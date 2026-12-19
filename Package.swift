@@ -41,6 +41,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/standard-library-extensions",
             branch: "main"
@@ -106,7 +107,9 @@ let package = Package(
         .target(
             name: "W3C EPUB Fixed Layouts",
             dependencies: [
-                .target(name: "W3C EPUB")
+                .target(name: "W3C EPUB"),
+                .product(name: "W3C CSS", package: "w3c-css"),
+                .product(name: "W3C CSS Values", package: "w3c-css"),
             ]
         ),
 
@@ -127,6 +130,8 @@ let package = Package(
                 .target(name: "W3C EPUB Navigation Document"),
                 .target(name: "W3C EPUB Fixed Layouts"),
                 .target(name: "W3C EPUB Open Container Format"),
+                .product(name: "W3C CSS", package: "w3c-css"),
+                .product(name: "W3C CSS Values", package: "w3c-css"),
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),

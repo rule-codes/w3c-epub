@@ -1,6 +1,8 @@
 import IETF_RFC_9110
 import ISO_21320
 import Testing
+import W3C_CSS
+import W3C_CSS_Values
 import W3C_EPUB
 import W3C_EPUB_Fixed_Layouts
 import W3C_EPUB_Open_Container_Format

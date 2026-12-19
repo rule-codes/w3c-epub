@@ -6,4 +6,4 @@ Use this package when you need plain Swift values for the parts of an EPUB publi
 
 - Nothing is checked against anything else. A spine `idref` need not name a manifest item, a manifest `fallback` need not exist, and `W3C.EPUB.PackageDocument.Package.uniqueIdentifier` need not match the metadata `identifier`.
 - `W3C.EPUB.Version` orders by major version, then minor. It has no patch number, so `W3C.EPUB.Version.v2_0_1` is version 2.0 and prints as 2.0.
-- `W3C.EPUB.FixedLayouts.Viewport.metaContent` writes the width and height as whole numbers, as in `width=1024, height=768`, dropping any fraction.
+- `W3C.EPUB.FixedLayouts.Viewport` holds its width and height as `W3C.CSS.Pixels`; `metaContent` writes the width and height as whole numbers of CSS pixels, as in `width=1024, height=768`.
