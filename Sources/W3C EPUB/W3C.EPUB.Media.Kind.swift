@@ -42,14 +42,22 @@ extension W3C.EPUB.Media.Kind {
     }
 
     private static let types = (
-        epub: IETF.RFC.`9110`.MediaType("application", "epub+zip"),
-        package: IETF.RFC.`9110`.MediaType("application", "oebps-package+xml"),
-        xhtml: IETF.RFC.`9110`.MediaType("application", "xhtml+xml"),
-        svg: IETF.RFC.`9110`.MediaType("image", "svg+xml"),
-        css: IETF.RFC.`9110`.MediaType("text", "css"),
-        javascript: IETF.RFC.`9110`.MediaType("application", "javascript"),
-        ncx: IETF.RFC.`9110`.MediaType("application", "x-dtbncx+xml"),
-        smil: IETF.RFC.`9110`.MediaType("application", "smil+xml"),
-        pls: IETF.RFC.`9110`.MediaType("application", "pls+xml")
+        epub: Self.parse("application/epub+zip"),
+        package: Self.parse("application/oebps-package+xml"),
+        xhtml: Self.parse("application/xhtml+xml"),
+        svg: Self.parse("image/svg+xml"),
+        css: Self.parse("text/css"),
+        javascript: Self.parse("application/javascript"),
+        ncx: Self.parse("application/x-dtbncx+xml"),
+        smil: Self.parse("application/smil+xml"),
+        pls: Self.parse("application/pls+xml")
     )
+
+    private static func parse(_ text: String) -> IETF.RFC.`9110`.MediaType {
+        do throws(IETF.RFC.`6838`.MediaType.Error) {
+            return try IETF.RFC.`9110`.MediaType(text)
+        } catch {
+            preconditionFailure("invalid EPUB media type \(text): \(error)")
+        }
+    }
 }
