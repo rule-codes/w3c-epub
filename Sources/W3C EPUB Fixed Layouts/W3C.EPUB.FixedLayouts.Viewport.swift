@@ -25,6 +25,12 @@ extension W3C.EPUB.FixedLayouts.Viewport {
     public static let iphone = W3C.EPUB.FixedLayouts.Viewport(width: 375, height: 667)
 
     public var metaContent: String {
-        "width=\(width.count), height=\(height.count)"
+        var text = ""
+        text.reserveCapacity(54)
+        text += "width="
+        text += String(width.count)
+        text += ", height="
+        text += String(height.count)
+        return text
     }
 }
