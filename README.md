@@ -1,9 +1,101 @@
 # w3c-epub
 
-Use this package when you need plain Swift values for the parts of an EPUB publication: the package document with its metadata, manifest and spine, the navigation document, fixed-layout properties and the OCF container. Start from `W3C.EPUB.PackageDocument.Package`. This package only holds values. To write the XML files of an EPUB from your own descriptions, use epub-render.
+Use this package when you need plain Swift values for the parts of an EPUB publication: the package document with its metadata, manifest and spine, the navigation document, fixed-layout properties and the OCF container.
 
-## Laws
+Class: standard.
 
-- Nothing is checked against anything else. A spine `idref` need not name a manifest item, a manifest `fallback` need not exist, and `W3C.EPUB.PackageDocument.Package.uniqueIdentifier` need not match the metadata `identifier`.
-- `W3C.EPUB.Version` orders by major version, then minor. It has no patch number, so `W3C.EPUB.Version.v2_0_1` is version 2.0 and prints as 2.0.
-- `W3C.EPUB.FixedLayouts.Viewport` holds its width and height as `W3C.CSS.Pixels`; `metaContent` writes the width and height as whole numbers of CSS pixels, as in `width=1024, height=768`.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/w3c-epub", branch: "main")`
+- `.product(name: "W3C EPUB", package: "w3c-epub")`
+- `.product(name: "W3C EPUB Publications", package: "w3c-epub")`
+- `.product(name: "W3C EPUB Content Documents", package: "w3c-epub")`
+- `.product(name: "W3C EPUB Package Document", package: "w3c-epub")`
+- `.product(name: "W3C EPUB Navigation Document", package: "w3c-epub")`
+- `.product(name: "W3C EPUB Fixed Layouts", package: "w3c-epub")`
+- `.product(name: "W3C EPUB Open Container Format", package: "w3c-epub")`
+
+## Products
+
+- `W3C EPUB` (library)
+- `W3C EPUB Publications` (library)
+- `W3C EPUB Content Documents` (library)
+- `W3C EPUB Package Document` (library)
+- `W3C EPUB Navigation Document` (library)
+- `W3C EPUB Fixed Layouts` (library)
+- `W3C EPUB Open Container Format` (library)
+
+## Traits
+
+- `IETFBCP47`
+- `PackageDocument`
+- `IETFRFC3987`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### W3C_EPUB
+
+- `W3C.EPUB` (enum)
+- `W3C.EPUB.Media` (enum)
+- `W3C.EPUB.Media.Kind` (enum)
+- `W3C.EPUB.Version` (struct)
+
+### W3C_EPUB_Content_Documents
+
+- `W3C.EPUB.ContentDocuments` (enum)
+- `W3C.EPUB.ContentDocuments.SVGDocument` (struct)
+- `W3C.EPUB.ContentDocuments.Stylesheet` (struct)
+- `W3C.EPUB.ContentDocuments.XHTMLDocument` (struct)
+
+### W3C_EPUB_Fixed_Layouts
+
+- `W3C.EPUB.FixedLayouts` (enum)
+- `W3C.EPUB.FixedLayouts.PageSpread` (enum)
+- `W3C.EPUB.FixedLayouts.RenditionLayout` (enum)
+- `W3C.EPUB.FixedLayouts.RenditionOrientation` (enum)
+- `W3C.EPUB.FixedLayouts.RenditionSpread` (enum)
+- `W3C.EPUB.FixedLayouts.Viewport` (struct)
+
+### W3C_EPUB_Navigation_Document
+
+- `W3C.EPUB.NavigationDocument` (enum)
+- `W3C.EPUB.NavigationDocument.LandmarkType` (enum)
+- `W3C.EPUB.NavigationDocument.Navigation` (struct)
+- `W3C.EPUB.NavigationDocument.NavigationItem` (struct)
+- `W3C.EPUB.NavigationDocument.NavigationList` (struct)
+- `W3C.EPUB.NavigationDocument.NavigationType` (enum)
+
+### W3C_EPUB_Open_Container_Format
+
+- `W3C.EPUB.OCF` (enum)
+- `W3C.EPUB.OCF.Compression` (enum)
+- `W3C.EPUB.OCF.Container` (struct)
+- `W3C.EPUB.OCF.Container.Rootfile` (struct)
+- `W3C.EPUB.OCF.ReservedPath` (enum)
+
+### W3C_EPUB_Package_Document
+
+- `W3C.EPUB.PackageDocument` (enum)
+- `W3C.EPUB.PackageDocument.Manifest` (struct)
+- `W3C.EPUB.PackageDocument.Manifest.Item` (struct)
+- `W3C.EPUB.PackageDocument.Metadata` (struct)
+- `W3C.EPUB.PackageDocument.Package` (struct)
+- `W3C.EPUB.PackageDocument.Spine` (struct)
+- `W3C.EPUB.PackageDocument.Spine.ItemRef` (struct)
+
+### W3C_EPUB_Publications
+
+- `W3C.EPUB.Publications` (enum)
+- `W3C.EPUB.Publications.ConformanceLevel` (enum)
+- `W3C.EPUB.Publications.Publication` (struct)
+- `W3C.EPUB.Publications.ResourceType` (enum)
