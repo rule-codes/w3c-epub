@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.EPUB {
 
-    @frozen public struct Version: Sendable, Hashable, Comparable {
+    @frozen public struct Version: Hashable, Comparable {
         public let major: Int
         public let minor: Int
         public let patch: Int

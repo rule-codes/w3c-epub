@@ -4,7 +4,7 @@ public import W3C_EPUB
 
 extension W3C.EPUB.FixedLayouts {
 
-    @frozen public struct Viewport: Sendable, Hashable {
+    @frozen public struct Viewport: Hashable {
 
         public var width: W3C.CSS.Pixels
 

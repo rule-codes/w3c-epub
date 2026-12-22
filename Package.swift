@@ -126,6 +126,8 @@ let package = Package(
             name: "W3C EPUB Tests",
             dependencies: [
                 .target(name: "W3C EPUB"),
+                .target(name: "W3C EPUB Publications"),
+                .target(name: "W3C EPUB Content Documents"),
                 .target(name: "W3C EPUB Package Document"),
                 .target(name: "W3C EPUB Navigation Document"),
                 .target(name: "W3C EPUB Fixed Layouts"),

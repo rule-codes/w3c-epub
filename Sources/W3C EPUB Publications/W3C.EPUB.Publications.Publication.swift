@@ -2,7 +2,7 @@ public import W3C_EPUB
 
 extension W3C.EPUB.Publications {
 
-    @frozen public struct Publication: Sendable, Hashable {
+    @frozen public struct Publication: Hashable {
 
         public var uniqueIdentifier: String
 

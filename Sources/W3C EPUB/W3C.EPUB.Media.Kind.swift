@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.EPUB.Media {
 
-    @frozen public enum Kind: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Kind: String, Hashable, CaseIterable {
 
         case epub = "application/epub+zip"
 
@@ -42,22 +42,21 @@ extension W3C.EPUB.Media.Kind {
     }
 
     private static let types = (
-        epub: Self.parse("application/epub+zip"),
-        package: Self.parse("application/oebps-package+xml"),
-        xhtml: Self.parse("application/xhtml+xml"),
-        svg: Self.parse("image/svg+xml"),
-        css: Self.parse("text/css"),
-        javascript: Self.parse("application/javascript"),
-        ncx: Self.parse("application/x-dtbncx+xml"),
-        smil: Self.parse("application/smil+xml"),
-        pls: Self.parse("application/pls+xml")
+        epub: Self.type(.application, "epub+zip"),
+        package: Self.type(.application, "oebps-package+xml"),
+        xhtml: Self.type(.application, "xhtml+xml"),
+        svg: Self.type(.image, "svg+xml"),
+        css: Self.type(.text, "css"),
+        javascript: Self.type(.application, "javascript"),
+        ncx: Self.type(.application, "x-dtbncx+xml"),
+        smil: Self.type(.application, "smil+xml"),
+        pls: Self.type(.application, "pls+xml")
     )
 
-    private static func parse(_ text: String) -> IETF.RFC.`9110`.MediaType {
-        do throws(IETF.RFC.`6838`.MediaType.Error) {
-            return try IETF.RFC.`9110`.MediaType(text)
-        } catch {
-            preconditionFailure("invalid EPUB media type \(text): \(error)")
-        }
+    private static func type(
+        _ type: IETF.RFC.`6838`.MediaType.Name,
+        _ subtype: String
+    ) -> IETF.RFC.`9110`.MediaType {
+        .init(type: type, subtype: .init(__unchecked: (), rawValue: subtype))
     }
 }

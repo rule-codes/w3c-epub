@@ -6,9 +6,14 @@ import W3C_CSS_Values
 import W3C_EPUB
 import W3C_EPUB_Fixed_Layouts
 import W3C_EPUB_Open_Container_Format
+import W3C_EPUB_Publications
 
 #if PackageDocument || IETFRFC3987
     import IETF_RFC_3987
+#endif
+
+#if IETFBCP47
+    import W3C_EPUB_Content_Documents
 #endif
 
 #if PackageDocument
@@ -52,7 +57,37 @@ extension `W3C_EPUB_ Tests` {
             #expect(W3C.EPUB.Media.Kind.xhtml.rawValue == "application/xhtml+xml")
         }
 
+        @Test
+        func `Each media kind's media type is what its raw value parses to`() throws {
+            for kind in W3C.EPUB.Media.Kind.allCases {
+                #expect(kind.mediaType == (try IETF.RFC.`9110`.MediaType(kind.rawValue)))
+            }
+        }
+
+        @Test
+        func `A publication is at version 3.3 and unreleased unless stated`() {
+            let publication = W3C.EPUB.Publications.Publication(uniqueIdentifier: "urn:uuid:12345")
+            #expect(publication.version == .v3_3)
+            #expect(publication.releaseIdentifier == nil)
+        }
+
         #if PackageDocument
+            @Test
+            func `A package is at version 3.3 and its spine items are linear unless stated`() throws {
+                let package = W3C.EPUB.PackageDocument.Package(
+                    uniqueIdentifier: "pub-id",
+                    metadata: .init(identifier: "urn:uuid:12345", title: "Test Book", language: try .init("en")),
+                    manifest: .init(),
+                    spine: .init(itemrefs: [.init(idref: "chapter1")])
+                )
+
+                #expect(package.version == .v3_3)
+                #expect(package.manifest.items.isEmpty)
+                #expect(package.spine.toc == nil)
+                #expect(package.spine.itemrefs.map(\.linear) == [true])
+                #expect(package.spine.itemrefs.map(\.properties) == [[]])
+            }
+
             @Test
             func `Package metadata`() throws {
                 let metadata = W3C.EPUB.PackageDocument.Metadata(
@@ -84,6 +119,16 @@ extension `W3C_EPUB_ Tests` {
 
         #if IETFRFC3987
             @Test
+            func `A navigation has no page list or landmarks unless stated`() {
+                let navigation = W3C.EPUB.NavigationDocument.Navigation(toc: .init(type: .toc))
+
+                #expect(navigation.toc.heading == nil)
+                #expect(navigation.toc.items.isEmpty)
+                #expect(navigation.pageList == nil)
+                #expect(navigation.landmarks == nil)
+            }
+
+            @Test
             func `Navigation item hierarchy`() throws {
                 let nav = W3C.EPUB.NavigationDocument.NavigationItem(
                     text: "Part 1",
@@ -102,6 +147,22 @@ extension `W3C_EPUB_ Tests` {
                 #expect(nav.children.count == 2)
                 #expect(nav.href == nil)
                 #expect(nav.children[0].href?.value == "text/ch1.xhtml")
+            }
+        #endif
+
+        #if IETFBCP47
+            @Test
+            func `A content document states no viewport, title or script unless given`() {
+                let name = ISO.`21320`.Name("chapter.xhtml")
+                let document = W3C.EPUB.ContentDocuments.XHTMLDocument(filename: name)
+                let image = W3C.EPUB.ContentDocuments.SVGDocument(filename: name)
+
+                #expect(document.title == nil)
+                #expect(document.language == nil)
+                #expect(document.isScripted == false)
+                #expect(image.viewportWidth == nil)
+                #expect(image.viewportHeight == nil)
+                #expect(W3C.EPUB.ContentDocuments.Stylesheet(filename: name).filename == name)
             }
         #endif
 

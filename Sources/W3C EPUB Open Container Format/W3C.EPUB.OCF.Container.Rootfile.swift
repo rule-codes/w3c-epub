@@ -4,7 +4,7 @@ public import W3C_EPUB
 
 extension W3C.EPUB.OCF.Container {
 
-    @frozen public struct Rootfile: Sendable, Hashable {
+    @frozen public struct Rootfile: Hashable {
 
         public var fullPath: ISO.`21320`.Name
 
