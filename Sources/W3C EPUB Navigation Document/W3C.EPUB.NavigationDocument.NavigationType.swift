@@ -3,7 +3,7 @@
 
     extension W3C.EPUB.NavigationDocument {
 
-        @frozen public enum NavigationType: String, Sendable, Hashable, CaseIterable {
+        @frozen public enum NavigationType: String, Hashable, CaseIterable {
 
             case toc
 

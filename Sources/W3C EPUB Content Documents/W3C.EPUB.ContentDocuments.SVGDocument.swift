@@ -4,7 +4,7 @@
 
     extension W3C.EPUB.ContentDocuments {
 
-        @frozen public struct SVGDocument: Sendable, Hashable {
+        @frozen public struct SVGDocument: Hashable {
 
             public var filename: ISO.`21320`.Name
 

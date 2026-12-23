@@ -3,7 +3,7 @@
 
     extension W3C.EPUB.PackageDocument.Spine {
 
-        @frozen public struct ItemRef: Sendable, Hashable {
+        @frozen public struct ItemRef: Hashable {
 
             public var idref: String
 

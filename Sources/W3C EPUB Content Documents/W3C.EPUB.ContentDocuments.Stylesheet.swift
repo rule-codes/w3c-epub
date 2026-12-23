@@ -4,7 +4,7 @@
 
     extension W3C.EPUB.ContentDocuments {
 
-        @frozen public struct Stylesheet: Sendable, Hashable {
+        @frozen public struct Stylesheet: Hashable {
 
             public var filename: ISO.`21320`.Name
 

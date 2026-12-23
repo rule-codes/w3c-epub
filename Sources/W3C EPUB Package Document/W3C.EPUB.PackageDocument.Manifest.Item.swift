@@ -5,7 +5,7 @@
 
     extension W3C.EPUB.PackageDocument.Manifest {
 
-        @frozen public struct Item: Sendable, Hashable, Identifiable {
+        @frozen public struct Item: Hashable, Identifiable {
 
             public var id: String
 

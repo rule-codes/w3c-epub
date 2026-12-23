@@ -3,7 +3,7 @@
 
     extension W3C.EPUB.PackageDocument {
 
-        @frozen public struct Manifest: Sendable, Hashable {
+        @frozen public struct Manifest: Hashable {
 
             public var items: [Item]
 

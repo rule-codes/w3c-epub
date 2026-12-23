@@ -3,7 +3,7 @@
 
     extension W3C.EPUB.PackageDocument {
 
-        @frozen public struct Package: Sendable, Hashable {
+        @frozen public struct Package: Hashable {
 
             public var uniqueIdentifier: String
 
