@@ -1,5 +1,5 @@
 import IETF_RFC_9110
-import ISO_21320
+import ISO_21320_1
 import Testing
 import W3C_CSS
 import W3C_CSS_Values
@@ -153,7 +153,7 @@ extension `W3C_EPUB_ Tests` {
         #if IETFBCP47
             @Test
             func `A content document states no viewport, title or script unless given`() {
-                let name = ISO.`21320`.Name("chapter.xhtml")
+                let name = ISO.`21320`.`1`.Name("chapter.xhtml")
                 let document = W3C.EPUB.ContentDocuments.XHTMLDocument(filename: name)
                 let image = W3C.EPUB.ContentDocuments.SVGDocument(filename: name)
 

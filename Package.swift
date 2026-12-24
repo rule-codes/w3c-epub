@@ -32,7 +32,7 @@ let package = Package(
         ),
         .trait(
             name: "PackageDocument",
-            description: "W3C EPUB Package Document, which takes ietf-bcp-47, ietf-rfc-3987 and iso-8601."
+            description: "W3C EPUB Package Document, which takes ietf-bcp-47, ietf-rfc-3987 and iso-8601-1."
         ),
         .trait(
             name: "IETFRFC3987",
@@ -49,8 +49,8 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-bcp-47", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
-        .package(url: "https://github.com/rule-codes/iso-8601", branch: "main"),
-        .package(url: "https://github.com/rule-codes/iso-21320", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-8601-1", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-21320-1", branch: "main"),
 
     ],
     targets: [
@@ -80,7 +80,7 @@ let package = Package(
                 .target(name: "W3C EPUB"),
                 .target(name: "W3C EPUB Publications"),
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47", condition: .when(traits: ["IETFBCP47"])),
-                .product(name: "ISO 21320", package: "iso-21320", condition: .when(traits: ["IETFBCP47"])),
+                .product(name: "ISO 21320-1", package: "iso-21320-1", condition: .when(traits: ["IETFBCP47"])),
             ]
         ),
 
@@ -92,7 +92,7 @@ let package = Package(
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47", condition: .when(traits: ["PackageDocument"])),
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987", condition: .when(traits: ["PackageDocument"])),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["PackageDocument"])),
-                .product(name: "ISO 8601", package: "iso-8601", condition: .when(traits: ["PackageDocument"])),
+                .product(name: "ISO 8601-1", package: "iso-8601-1", condition: .when(traits: ["PackageDocument"])),
             ]
         ),
 
@@ -118,7 +118,7 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C EPUB"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
-                .product(name: "ISO 21320", package: "iso-21320"),
+                .product(name: "ISO 21320-1", package: "iso-21320-1"),
             ]
         ),
 
@@ -137,7 +137,7 @@ let package = Package(
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
-                .product(name: "ISO 21320", package: "iso-21320"),
+                .product(name: "ISO 21320-1", package: "iso-21320-1"),
             ]
         ),
     ],
