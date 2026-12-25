@@ -50,6 +50,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8601-1", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
         .package(url: "https://github.com/rule-codes/iso-21320-1", branch: "main"),
 
     ],
@@ -93,6 +94,7 @@ let package = Package(
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987", condition: .when(traits: ["PackageDocument"])),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["PackageDocument"])),
                 .product(name: "ISO 8601-1", package: "iso-8601-1", condition: .when(traits: ["PackageDocument"])),
+                .product(name: "Product Macro", package: "product", condition: .when(traits: ["PackageDocument"])),
             ]
         ),
 
