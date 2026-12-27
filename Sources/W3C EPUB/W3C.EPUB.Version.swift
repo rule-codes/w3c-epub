@@ -3,15 +3,15 @@ public import W3C
 extension W3C.EPUB {
 
     @frozen public struct Version: Hashable, Comparable {
-        public let major: Int
-        public let minor: Int
-        public let patch: Int
+        public let major: UInt
+        public let minor: UInt
+        public let patch: UInt
 
-        public init(major: some BinaryInteger, minor: some BinaryInteger) {
-            self.init(major: Int(major), minor: Int(minor), patch: 0)
+        public init(major: UInt, minor: UInt) {
+            self.init(major: major, minor: minor, patch: 0)
         }
 
-        init(major: Int, minor: Int, patch: Int) {
+        init(major: UInt, minor: UInt, patch: UInt) {
             self.major = major
             self.minor = minor
             self.patch = patch

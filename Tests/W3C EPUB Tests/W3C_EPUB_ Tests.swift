@@ -51,6 +51,16 @@ extension `W3C_EPUB_ Tests` {
         }
 
         @Test
+        func `A version holds every number it can be given`() {
+            let last = W3C.EPUB.Version(major: .max, minor: .max)
+
+            #expect(last.major == .max)
+            #expect(last.minor == .max)
+            #expect(last.patch == 0)
+            #expect(W3C.EPUB.Version.v3_3 < last)
+        }
+
+        @Test
         func `Media types`() {
             #expect(W3C.EPUB.Media.Kind.epub.rawValue == "application/epub+zip")
             #expect(W3C.EPUB.Media.Kind.package.rawValue == "application/oebps-package+xml")
