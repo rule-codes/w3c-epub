@@ -136,7 +136,7 @@ let package = Package(
                 .target(name: "W3C EPUB Open Container Format"),
                 .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "W3C CSS Values", package: "w3c-css"),
-                .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
+                .product(name: "IETF BCP 47", package: "ietf-bcp-47", condition: .when(traits: ["PackageDocument"])),
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "ISO 21320-1", package: "iso-21320-1"),
