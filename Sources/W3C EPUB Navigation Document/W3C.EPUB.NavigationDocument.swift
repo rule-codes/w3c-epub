@@ -3,6 +3,6 @@
 
     extension W3C.EPUB {
 
-        @frozen public enum NavigationDocument {}
+        public enum NavigationDocument {}
     }
 #endif
