@@ -1,10 +1,12 @@
 # w3c-epub
 
+An independent implementation of W3C EPUB. Not affiliated with, endorsed by or certified by the W3C.
+
 Use this package when you need plain Swift values for the parts of an EPUB publication: the package document with its metadata, manifest and spine, the navigation document, fixed-layout properties and the OCF container.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -12,10 +14,18 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "W3C EPUB", package: "w3c-epub")`
 - `.product(name: "W3C EPUB Publications", package: "w3c-epub")`
 - `.product(name: "W3C EPUB Content Documents", package: "w3c-epub")`
-- `.product(name: "W3C EPUB Package Document", package: "w3c-epub")`
+- `.product(name: "W3C EPUB Package Document", package: "w3c-epub")`, which needs `traits: ["PackageDocument"]` on the `.package` line
 - `.product(name: "W3C EPUB Navigation Document", package: "w3c-epub")`
 - `.product(name: "W3C EPUB Fixed Layouts", package: "w3c-epub")`
 - `.product(name: "W3C EPUB Open Container Format", package: "w3c-epub")`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
