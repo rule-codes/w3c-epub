@@ -40,7 +40,7 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/standard-library-extensions",
@@ -59,7 +59,7 @@ let package = Package(
         .target(
             name: "W3C EPUB",
             dependencies: [
-                .product(name: "W3C", package: "w3c"),
+                .product(name: "W3C", package: "w3c-publications"),
                 .product(
                     name: "Standard Library Extensions",
                     package: "standard-library-extensions"
